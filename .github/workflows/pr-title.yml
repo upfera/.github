@@ -1,0 +1,78 @@
+name: Pull request title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  title:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      # Single source for the allowed types; CONTRIBUTING.md documents the same list.
+      TYPES: feat|fix|docs|refactor|perf|test|build|ci|chore|revert
+    steps:
+      - name: Define the title policy
+        id: policy
+        shell: bash
+        run: |
+          echo "pattern=^(${TYPES})(\\([A-Za-z0-9][A-Za-z0-9._/-]*\\))?!?: [^[:space:]].*$" >> "${GITHUB_OUTPUT}"
+
+      - name: Test the Conventional Commit title policy
+        env:
+          PATTERN: ${{ steps.policy.outputs.pattern }}
+        shell: bash
+        run: |
+          valid_titles=(
+            "feat: add export"
+            "fix(api): handle empty response"
+            "ci: cache the Sonar scanner download"
+            "feat(api)!: remove legacy endpoint"
+            "chore(ci/build): update runner"
+          )
+          invalid_titles=(
+            "Add export"
+            "Feat: add export"
+            "feature: add export"
+            "feat:"
+            "feat(api) add export"
+            "feat(api): "
+          )
+
+          for title in "${valid_titles[@]}"; do
+            if [[ ! "${title}" =~ ${PATTERN} ]]; then
+              echo "::error::Valid title was rejected: ${title}"
+              exit 1
+            fi
+          done
+
+          for title in "${invalid_titles[@]}"; do
+            if [[ "${title}" =~ ${PATTERN} ]]; then
+              echo "::error::Invalid title was accepted: ${title}"
+              exit 1
+            fi
+          done
+
+          echo "Conventional Commit title policy tests passed."
+
+      - name: Validate the pull request title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PATTERN: ${{ steps.policy.outputs.pattern }}
+        shell: bash
+        run: |
+          if [[ -z "${PR_TITLE}" ]]; then
+            echo "::error::No pull request title found. This workflow runs on pull_request events only."
+            exit 1
+          fi
+
+          if [[ "${PR_TITLE}" =~ ${PATTERN} ]]; then
+            echo "The title follows the required Conventional Commit format."
+            exit 0
+          fi
+
+          echo "::error title=Invalid pull request title::Use: type(optional-scope)!: description"
+          echo "Allowed types: ${TYPES//|/, }"
+          exit 1

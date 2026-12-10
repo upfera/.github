@@ -1,0 +1,39 @@
+name: Feature
+description: A new capability or an improvement to an existing one
+type: Feature
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: The outcome you want, why it matters and who is affected. Describe the problem, not the implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Links, related issues, constraints, alternatives you considered and anything the implementer or a reviewer must know.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: A checklist of falsifiable statements. Optional; if left empty, triage proposes them.
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: false
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: What this feature must not do, including what a reviewer must not ask for. Keeps the change small.
+  - type: checkboxes
+    id: before-submitting
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and found no duplicate of this request.
+          required: true
+        - label: I removed secrets, tokens and personal data from everything above.
+          required: true

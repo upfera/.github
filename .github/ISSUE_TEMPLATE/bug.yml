@@ -1,0 +1,76 @@
+name: Bug
+description: Something does not work as documented or expected
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Found a security vulnerability? Do not open an issue. Follow the [security policy](https://github.com/upfera/.github/blob/main/SECURITY.md).
+
+        Have a question rather than a defect? See [getting help](https://github.com/upfera/.github/blob/main/SUPPORT.md).
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happens, stated as an observable fact.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen instead. This becomes the acceptance criterion of the fix.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The smallest numbered steps that reliably show the problem. Include the exact command or input.
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Release version or commit SHA
+      description: Optional. Include it when known.
+      placeholder: v1.2.3 or a commit SHA
+    validations:
+      required: false
+  - type: dropdown
+    id: regression
+    attributes:
+      label: Did this work before?
+      options:
+        - "Yes, it is a regression"
+        - "No, it never worked"
+        - "I do not know"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, runtime and relevant configuration. No secrets.
+      value: |
+        - OS:
+        - Runtime and version:
+        - Relevant configuration:
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or output
+      description: Paste relevant output as-is, formatted as code. Remove secrets and personal data.
+      render: shell
+  - type: checkboxes
+    id: before-submitting
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and found no duplicate of this bug.
+          required: true
+        - label: I removed secrets, tokens and personal data from everything above.
+          required: true
