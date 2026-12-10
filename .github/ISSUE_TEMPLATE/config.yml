@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/upfera/.github/blob/main/SECURITY.md
+    about: Do not open a public issue. Follow the security policy.
+  - name: Ask a question or get help
+    url: https://github.com/upfera/.github/blob/main/SUPPORT.md
+    about: Questions are not issues. See where to get help.

@@ -1,0 +1,55 @@
+name: Task
+description: "Engineering work that is neither a bug nor a new capability: setup, CI, refactoring, dependencies, documentation, investigation"
+type: Task
+body:
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why
+      description: The problem this solves or what it unblocks, and the reasoning behind any constraint below.
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What needs to be done
+      description: The change, stated so that someone else can do it.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: >-
+        Background needed to do and judge the change: the current state of the
+        repository, decisions this task must respect, and what is deliberately
+        not being solved here.
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: A checklist of falsifiable statements. Optional; if left empty, triage proposes them.
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: false
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: >-
+        What this task must not touch or attempt, including what a reviewer
+        must not ask for.
+    validations:
+      required: true
+  - type: checkboxes
+    id: before-submitting
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and found no duplicate of this task.
+          required: true
+        - label: I removed secrets, tokens and personal data from everything above.
+          required: true
